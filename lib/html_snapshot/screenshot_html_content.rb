@@ -20,16 +20,16 @@ module HTMLSnapshot
       return @logger
     end
 
-    def render_gif_of_html(html_content, window_size:)
+    def render_png_of_html(html_content, window_size:)
       identifier = "#{rand(987654321)}#{Time.now.to_i}"
 
       temporary_html_file = create_temporary_html_file(identifier)
-      temporary_gif_file = create_temporary_gif_file(identifier)
+      temporary_png_file = create_temporary_png_file(identifier)
 
       temporary_html_file.write(html_content)
       temporary_html_file.close
 
-      logger.debug(temporary_html_file: temporary_html_file.path, temporary_gif_file: temporary_gif_file.path)
+      logger.debug(temporary_html_file: temporary_html_file.path, temporary_png_file: temporary_png_file.path)
 
       line = Terrapin::CommandLine.new(
         headless_browser_path,
@@ -39,7 +39,7 @@ module HTMLSnapshot
 
       command_options = {
         window_size: window_size,
-        screenshot_path: temporary_gif_file.path,
+        screenshot_path: temporary_png_file.path,
         local_html_path: temporary_html_file.path
       }
 
@@ -47,19 +47,19 @@ module HTMLSnapshot
 
       logger.debug(command_error_output: line.command_error_output, command_output: line.command_output)
 
-      temporary_gif_file.rewind
-      gif_content = temporary_gif_file.read
+      temporary_png_file.rewind
+      png_content = temporary_png_file.read
 
-      logger.debug(temporary_html_file_size: temporary_html_file.size, temporary_gif_file_size: temporary_gif_file.size)
+      logger.debug(temporary_html_file_size: temporary_html_file.size, temporary_png_file_size: temporary_png_file.size)
       unless ENV["KEEP_HTML_SNAPSHOT_TEMPFILES"]
         temporary_html_file.close
         temporary_html_file.unlink
 
-        temporary_gif_file.close
-        temporary_gif_file.unlink
+        temporary_png_file.close
+        temporary_png_file.unlink
       end
 
-      return gif_content
+      return png_content
     end
 
     protected
@@ -76,8 +76,8 @@ module HTMLSnapshot
       Tempfile.new([temporary_filename(identifier), '.html'], tempfile_basedir)
     end
 
-    def create_temporary_gif_file(identifier)
-      Tempfile.new([temporary_filename(identifier), '.gif'], tempfile_basedir)
+    def create_temporary_png_file(identifier)
+      Tempfile.new([temporary_filename(identifier), '.png'], tempfile_basedir)
     end
 
     def temporary_filename(identifier)

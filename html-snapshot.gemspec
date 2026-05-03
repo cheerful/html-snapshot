@@ -10,7 +10,7 @@ Gem::Specification.new do |spec|
   spec.description   = %q{A method for rendering HTML snippets as images}
   spec.homepage      = "https://github.com/cheerful/html-snapshot/"
   spec.license       = "MIT"
-  spec.required_ruby_version = Gem::Requirement.new(">= 2.3.0")
+  spec.required_ruby_version = Gem::Requirement.new(">= 3.2.0")
 
   spec.metadata["allowed_push_host"] = "TODO: Set to 'http://mygemserver.com'"
 

@@ -1,4 +1,4 @@
-source "https://rubygems.org"
+source "https://gem.coop"
 
 # Specify your gem's dependencies in html-snapshot.gemspec
 gemspec
